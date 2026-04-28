@@ -1,0 +1,22 @@
+{
+    "manifest_version": 3,
+    "name": "Custom Filename for TTSMP3",
+    "version": "1.0",
+    "description": "Add textbox to set custom filename for MP3 download.",
+    "permissions": ["scripting", "activeTab"],
+    "content_scripts": [
+      {
+        "matches": ["https://ttsmp3.com/*"],
+        "js": ["content.js"],
+        "run_at": "document_idle"
+      }
+    ],
+    "host_permissions": ["https://ttsmp3.com/*"],
+    "web_accessible_resources": [
+      {
+        "resources": ["inject.js", "xlsx.full.min.js"],
+        "matches": ["<all_urls>"]
+      }
+    ]
+  }
+  
